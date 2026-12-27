@@ -5,6 +5,8 @@ on: [ push, pull_request ]
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -17,3 +19,6 @@ jobs:
 
       # Compile, run the tests and measure coverage (JaCoCo)
       - run: ./mvnw -B verify
+
+      - if: env.SONAR_TOKEN != '' && (github.ref == 'refs/heads/main' || github.event_name == 'pull_request')
+        run: ./mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.qualitygate.wait=true

@@ -1,20 +1,21 @@
 package com.othmane.products;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/products")
 @RequiredArgsConstructor
+@Slf4j
 public class ProductsController {
 
     private final ProductsService productService;
+    private final ProductsMapper productsMapper;
 
     @PostMapping
-    public void add(Product product){
-        this.productService.add(product);
+    public void add(@RequestBody ProductDTO productDTO){
+        log.info("product to be created {}", productDTO);
+        this.productService.add(this.productsMapper.toDomain(productDTO));
     }
 }

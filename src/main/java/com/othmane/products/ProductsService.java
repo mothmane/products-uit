@@ -5,6 +5,8 @@ import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ProductsService {
@@ -13,5 +15,9 @@ public class ProductsService {
 
     public void add(Product product) {
         this.productRepository.save(product);
+    }
+
+    public List<Product> findAll() {
+        return this.productRepository.findAll();
     }
 }

@@ -10,7 +10,7 @@ import java.util.UUID;
 @Data
 public class Product {
     @Id
-    private UUID id =UUID.randomUUID();
+    private UUID id = UUID.randomUUID();
     private String label;
     private BigDecimal price;
     private Long quantity;

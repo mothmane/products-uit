@@ -34,4 +34,33 @@ class ProductsApiTest {
                 .exchange()
                 .expectStatus().isOk();
     }
+
+    @Test
+    void find_all_products_should_return_all_products(){
+        var product = """
+                 {
+                                  "id": "5e572d4b-362f-4e7a-a820-4d1c55cc60bd",
+                                  "label": "Keyboard",
+                                  "price": 49.99,
+                                  "quantity": 10
+                                }
+                """;
+
+        this.restTestClient
+                .post()
+                .uri("/products")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(product)
+                .exchange()
+                .expectStatus().isOk();
+
+        this.restTestClient
+                .get()
+                .uri("products")
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath(".id").isEqualTo("5e572d4b-362f-4e7a-a820-4d1c55cc60bd");
+    }
 }
